@@ -75,7 +75,7 @@
         <div class="text-center">
             <strong>TOKO LILY</strong><br>
             Jl. Griya Permata Raya 1 No.54<br>
-            Handil Bakti, Kalsel
+            Handil Bakti, Barito Kuala<br>
             <hr>
         </div>
 
@@ -109,7 +109,7 @@
         <hr>
 
         <div class="text-center">
-            Terima kasih 🙏<br>
+            Terima kasih JUALL..🙏<br>
             Barang yang sudah dibeli<br>
             tidak dapat dikembalikan
         </div>
