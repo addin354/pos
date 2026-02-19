@@ -32,6 +32,24 @@
                                 </div>
                                 @enderror
                             </div>
+
+                            <div class="form-group col-md-6">
+    <label for="barcode">Barcode (EAN-13) <span class="text-danger">*</span></label>
+    <input type="text"
+           class="form-control @error('barcode') is-invalid @enderror"
+           id="barcode"
+           name="barcode"
+           value="{{ old('barcode', $product->barcode) }}"
+           maxlength="13"
+           required>
+    @error('barcode')
+    <div class="invalid-feedback">
+        {{ $message }}
+    </div>
+    @enderror
+</div>
+
+
                             <div class="form-group col-md-6">
                                 <label for="category_id">Category <span class="text-danger">*</span></label>
                                 <select class="form-control" name="category_id" required>

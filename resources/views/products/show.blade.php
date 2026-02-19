@@ -19,13 +19,14 @@
 
                 <div class="card-body">
                     <div class=" row align-items-center">
-                        <div class="form-group col-md-6">
+                        {{--<div class="form-group col-md-6">
                             <label>Product Code</label>
                             <input type="text" class="form-control bg-white" value="{{  $product->product_code }}" readonly>
-                        </div>
+                        </div> --}}
                         <div class="form-group col-md-6">
                             <label>Product Barcode</label>
                             {!! $barcode !!}
+                             <p class="mt-2 fw-bold">{{ $product->barcode }}</p>
                         </div>
                     </div>
                     <!-- end: Show Data -->

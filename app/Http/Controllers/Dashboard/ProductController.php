@@ -54,38 +54,39 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        $product_code = IdGenerator::generate([
-            'table' => 'products',
-            'field' => 'product_code',
-            'length' => 4,
-            'prefix' => 'PC'
-        ]);
+   public function store(Request $request)
+{
+    $product_code = IdGenerator::generate([
+        'table' => 'products',
+        'field' => 'product_code',
+        'length' => 4,
+        'prefix' => 'PC'
+    ]);
 
-        $rules = [
-            'product_name' => 'required|string',
-            'category_id' => 'required|integer',
-            'supplier_id' => 'required|integer',
-            'product_garage' => 'string|nullable',
-            'product_store' => 'integer|nullable',
-            'buying_date' => 'date_format:Y-m-d|max:10|nullable',
-            'expire_date' => 'date_format:Y-m-d|max:10|nullable',
-            'buying_price' => 'required|integer',
-            'selling_price' => 'required|integer',
-        ];
+    $rules = [
+        'product_name'   => 'required|string',
+        'category_id'    => 'required|integer',
+        'supplier_id'    => 'required|integer',
+        'barcode'        => 'required|digits:13|unique:products,barcode',
+        'product_garage' => 'string|nullable',
+        'product_store'  => 'integer|nullable',
+        'buying_date'    => 'nullable|date_format:Y-m-d',
+        'expire_date'    => 'nullable|date_format:Y-m-d',
+        'buying_price'   => 'required|integer',
+        'selling_price'  => 'required|integer',
+    ];
 
-        $validatedData = $request->validate($rules);
+    $validatedData = $request->validate($rules);
 
-        // save product code value
-        $validatedData['product_code'] = $product_code;
+    // Tambahkan product_code ke data yang divalidasi
+    $validatedData['product_code'] = $product_code;
 
+    Product::create($validatedData);
 
+    return Redirect::route('products.index')
+        ->with('success', 'Produk berhasil dibuat!');
+}
 
-        Product::create($validatedData);
-
-        return Redirect::route('products.index')->with('success', 'Produk berhasil dibuat!');
-    }
 
     /**
      * Display the specified resource.
@@ -95,7 +96,7 @@ class ProductController extends Controller
         // Barcode Generator
         $generator = new BarcodeGeneratorHTML();
 
-        $barcode = $generator->getBarcode($product->product_code, $generator::TYPE_CODE_128);
+        $barcode = $generator->getBarcode($product->barcode, $generator::TYPE_EAN_13);
 
         return view('products.show', [
             'product' => $product,
@@ -119,27 +120,28 @@ class ProductController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, Product $product)
-    {
-        $rules = [
-            'product_name' => 'required|string',
-            'category_id' => 'required|integer',
-            'supplier_id' => 'required|integer',
-            'product_garage' => 'string|nullable',
-            'product_store' => 'string|nullable',
-            'buying_date' => 'date_format:Y-m-d|max:10|nullable',
-            'expire_date' => 'date_format:Y-m-d|max:10|nullable',
-            'buying_price' => 'required|integer',
-            'selling_price' => 'required|integer',
-        ];
+{
+    $rules = [
+        'product_name'   => 'required|string',
+        'category_id'    => 'required|integer',
+        'supplier_id'    => 'required|integer',
+        'barcode'        => 'required|digits:13|unique:products,barcode,' . $product->id,
+        'product_garage' => 'nullable|string',
+        'product_store'  => 'nullable|integer',
+        'buying_date'    => 'nullable|date_format:Y-m-d',
+        'expire_date'    => 'nullable|date_format:Y-m-d',
+        'buying_price'   => 'required|integer',
+        'selling_price'  => 'required|integer',
+    ];
 
-        $validatedData = $request->validate($rules);
+    $validatedData = $request->validate($rules);
 
+    $product->update($validatedData);
 
+    return Redirect::route('products.index')
+        ->with('success', 'Produk berhasil diperbarui!');
+}
 
-        Product::where('id', $product->id)->update($validatedData);
-
-        return Redirect::route('products.index')->with('success', 'Produk berhasil diperbarui!');
-    }
 
     /**
      * Remove the specified resource from storage.

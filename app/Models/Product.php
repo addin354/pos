@@ -15,6 +15,7 @@ class Product extends Model
         'category_id',
         'supplier_id',
         'product_code',
+        'barcode',
         'product_garage',
         'product_image',
         'product_store',
@@ -29,9 +30,7 @@ class Product extends Model
         'selling_price',
     ];
 
-    protected $guarded = [
-        'id',
-    ];
+
 
     protected $with = [
         'category',

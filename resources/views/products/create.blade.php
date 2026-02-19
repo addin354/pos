@@ -31,6 +31,23 @@
                                 </div>
                                 @enderror
                             </div>
+
+                            <div class="form-group col-md-6">
+    <label for="barcode">Barcode (EAN-13) <span class="text-danger">*</span></label>
+    <input type="text"
+           class="form-control @error('barcode') is-invalid @enderror"
+           id="barcode"
+           name="barcode"
+           value="{{ old('barcode') }}"
+           maxlength="13"
+           required>
+    @error('barcode')
+    <div class="invalid-feedback">
+        {{ $message }}
+    </div>
+    @enderror
+</div>
+
                             <div class="form-group col-md-6">
                                 <label for="category_id">Category <span class="text-danger">*</span></label>
                                 <select class="form-control" name="category_id" required>
@@ -50,7 +67,7 @@
                                 <select class="form-control" name="supplier_id" required>
                                     <option selected="" disabled>-- Select Supplier --</option>
                                     @foreach ($suppliers as $supplier)
-                                        <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }} }}>{{ $supplier->name }}</option>
+                                        <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>{{ $supplier->name }}</option>
                                     @endforeach
                                 </select>
                                 @error('supplier_id')

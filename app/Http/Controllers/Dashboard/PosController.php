@@ -90,16 +90,24 @@ class PosController extends Controller
         }
 
         $products = Product::where(function ($q) use ($query) {
-            $q->where('product_name', 'LIKE', "%{$query}%")
-                ->orWhere('product_code', 'LIKE', "%{$query}%");
-        })
-            ->limit(20)
-            ->get(['id', 'product_name', 'product_code', 'selling_price']);
+        $q->where('product_name', 'LIKE', "%{$query}%")
+          ->orWhere('product_code', 'LIKE', "%{$query}%")
+          ->orWhere('barcode', 'LIKE', "%{$query}%");
+    })
+    ->limit(20)
+    ->get([
+        'id',
+        'product_name',
+        'product_code',
+        'barcode',
+        'selling_price'
+    ]);
 
-        return response()->json([
-            'success' => true,
-            'products' => $products
-        ]);
+return response()->json([
+    'success' => true,
+    'products' => $products
+]);
+
     }
 
     public function addCartByBarcode(Request $request)

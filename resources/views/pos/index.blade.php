@@ -420,15 +420,16 @@
                             <td>${p.product_name}</td>
                             <td>Rp ${Number(p.selling_price).toLocaleString('id-ID')}</td>
                             <td>
-                                <form action="/pos/add-cart" method="POST">
-                                    <input type="hidden" name="_token" value="${token}">
-                                    <input type="hidden" name="id" value="${p.id}">
-                                    <input type="hidden" name="name" value="${p.product_name}">
-                                    <input type="hidden" name="price" value="${p.selling_price}">
-                                    <button class="btn btn-primary btn-sm">
-                                        <i class="far fa-plus"></i>
-                                    </button>
-                                </form>
+                                <form action="{{ route('pos.addCart') }}" method="POST">
+    @csrf
+    <input type="hidden" name="id" value="${p.id}">
+    <input type="hidden" name="name" value="${p.product_name}">
+    <input type="hidden" name="price" value="${p.selling_price}">
+    <button class="btn btn-primary btn-sm">
+        <i class="far fa-plus"></i>
+    </button>
+</form>
+
                             </td>
                         </tr>
                     `;
